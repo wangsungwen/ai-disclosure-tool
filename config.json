@@ -1,0 +1,20 @@
+{
+  "providers": [
+    {
+      "id": "ollama-local",
+      "name": "Ollama（本機）",
+      "type": "ollama",
+      "baseUrl": "http://127.0.0.1:11434",
+      "apiKey": "",
+      "defaultModel": ""
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter（雲端）",
+      "type": "openai-compatible",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKey": "",
+      "defaultModel": ""
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI 使用揭露與學術倫理自檢工具；所有資料僅儲存在本機瀏覽器。" />
+  <title>AI 使用揭露與倫理自檢</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">RESEARCH INTEGRITY TOOLKIT</p>
+      <h1>AI 使用揭露<br><span>與倫理自檢</span></h1>
+      <p class="lede">把 AI 的使用方式說清楚，把研究判斷與責任留在自己手上。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#disclosure-form">開始建立揭露</a>
+        <button class="button ghost" id="loadExampleBtn" type="button">載入範例</button>
+      </div>
+      <p class="privacy-note">🔒 不需登入、不會上傳資料；草稿僅儲存在此裝置的瀏覽器。</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section id="disclosure-form" class="panel form-panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <p class="step">PART 01</p>
+        <h2 id="form-title">盤點你的 AI 使用</h2>
+        <p>填寫越具體，產生的揭露聲明越容易被指導教授、口委或期刊編輯理解。</p>
+      </div>
+
+      <div class="field-group">
+        <label for="context">使用情境 <span class="required">*</span></label>
+        <select id="context" required>
+          <option value="">請選擇情境</option>
+          <option value="journal">期刊投稿論文</option>
+          <option value="thesis">學位論文（碩士／博士）</option>
+          <option value="conference">研討會論文</option>
+          <option value="coursework">課程作業／報告</option>
+          <option value="other">其他研究或學術文件</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="tools">使用的 AI 工具</label>
+        <input id="tools" type="text" placeholder="例如：ChatGPT（GPT-4.1）、Claude、Gemini、NotebookLM" />
+        <small>可填多個，以逗號分隔；未填時會以「生成式 AI 工具」表示。</small>
+      </div>
+
+      <fieldset class="field-group">
+        <legend>AI 協助的工作項目 <span class="required">*</span></legend>
+        <p class="hint">可複選；系統會把所選項目轉成揭露聲明中的具體敘述。</p>
+        <div id="useCases" class="choice-grid"></div>
+        <label class="inline-other">
+          <input type="checkbox" id="customUseToggle" />
+          <span>其他用途：</span>
+          <input id="customUse" type="text" placeholder="例如：協助將訪談逐字稿初步分段" disabled />
+        </label>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>補充說明（建議填寫）</legend>
+        <textarea id="notes" rows="4" placeholder="例如：所有 AI 建議均由作者逐項檢查、改寫與確認；未使用 AI 產生研究資料、統計結果或未查證之引文。"></textarea>
+      </fieldset>
+
+      <div class="form-actions">
+        <button id="generateBtn" class="button primary" type="button">生成揭露聲明</button>
+        <button id="resetBtn" class="button text" type="button">清除表單</button>
+      </div>
+    </section>
+
+    <aside class="panel compliance-panel" aria-labelledby="compliance-title">
+      <div class="section-heading compact">
+        <p class="step">PART 02</p>
+        <h2 id="compliance-title">倫理自檢</h2>
+        <p>逐項確認你已守住研究誠信與作者責任。</p>
+      </div>
+      <div class="meter-wrap" aria-live="polite">
+        <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="meterBar" class="meter-bar"></div>
+        </div>
+        <div class="meter-label"><strong id="meterPercent">0%</strong><span>合規完整度</span></div>
+      </div>
+      <div id="ethicsChecks" class="check-list"></div>
+      <div class="warning-box" id="warningBox">
+        <strong>尚有 6 項待確認</strong>
+        <p>未確認不一定代表違規；但請在送出或投稿前釐清這些項目。</p>
+      </div>
+    </aside>
+
+    <section id="result" class="panel result-panel" aria-labelledby="result-title">
+      <div class="section-heading">
+        <p class="step">PART 03</p>
+        <h2 id="result-title">你的 AI 使用揭露</h2>
+        <p>請依學校、期刊或會議的正式規範調整；此工具提供的是可審閱的初稿。</p>
+      </div>
+      <div id="validationMessage" class="validation-message" hidden></div>
+      <div class="result-tabs" role="tablist" aria-label="聲明語言">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="zh" type="button">繁體中文</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="en" type="button">English</button>
+      </div>
+      <article id="statementZh" class="statement" contenteditable="true" aria-label="中文 AI 使用揭露聲明"></article>
+      <article id="statementEn" class="statement" contenteditable="true" aria-label="English AI use disclosure" hidden></article>
+      <div class="export-actions">
+        <button id="copyBtn" class="button secondary" type="button">複製目前內容</button>
+        <button id="downloadBtn" class="button secondary" type="button">下載 Markdown</button>
+        <button id="printBtn" class="button secondary" type="button">列印／儲存 PDF</button>
+      </div>
+      <p class="muted">提示：聲明區可直接點擊後手動修改。匯出時會帶入目前可見內容。</p>
+    </section>
+
+
+    <section class="panel model-panel" id="modelSettings" aria-labelledby="model-title">
+      <div class="section-heading">
+        <p class="step">PART 05</p>
+        <h2 id="model-title">雲端／本機模型連線</h2>
+        <p>API Key 只會送到本機 Node.js 服務並儲存於 <code>config.json</code>；瀏覽器不會保存金鑰。支援 OpenAI 相容 API（OpenAI、OpenRouter、LM Studio 等）及 Ollama。</p>
+      </div>
+      <div class="security-note"><strong>安全提醒：</strong>請勿將 <code>config.json</code> 上傳至 GitHub、公開主機或分享給他人。公開部署請改用環境變數或秘密管理服務。</div>
+      <div id="providerList" class="provider-list" aria-live="polite"></div>
+      <div class="model-actions">
+        <button id="addProviderBtn" class="button secondary" type="button">新增模型服務</button>
+        <button id="saveProvidersBtn" class="button primary" type="button">儲存至 config.json</button>
+      </div>
+      <hr class="soft-rule" />
+      <div class="field-grid">
+        <div class="field-group">
+          <label for="activeProvider">目前服務</label>
+          <select id="activeProvider"><option value="">請先新增或載入服務</option></select>
+        </div>
+        <div class="field-group">
+          <label for="activeModel">模型名稱／ID</label>
+          <div class="input-action">
+            <select id="activeModel"><option value="">請先偵測模型</option></select>
+            <button id="detectModelsBtn" class="button secondary" type="button">偵測模型</button>
+          </div>
+          <small id="modelStatus">選擇服務後，按「偵測模型」取得可使用模型名稱與 ID。</small>
+        </div>
+      </div>
+      <div class="assistant-card">
+        <h3>使用選定模型複核揭露內容</h3>
+        <p>模型會收到目前已生成的中文揭露聲明與複核任務。請勿在本工具中填入未授權個資、機密研究資料或受保護內容。</p>
+        <button id="runReviewBtn" class="button primary" type="button">以選定模型進行複核</button>
+        <pre id="modelReviewOutput" class="prompt-box" hidden></pre>
+      </div>
+    </section>
+
+    <section class="panel review-panel" aria-labelledby="review-title">
+      <div class="section-heading">
+        <p class="step">PART 04</p>
+        <h2 id="review-title">請 AI 協助複核揭露內容</h2>
+        <p>將下列提示詞貼到你使用的 AI 工具，再提供相關期刊或學校規範，請它幫你找出遺漏或不精確的地方。</p>
+      </div>
+      <pre id="reviewPrompt" class="prompt-box"></pre>
+      <button id="copyPromptBtn" class="button secondary" type="button">複製複核提示詞</button>
+    </section>
+
+    <section class="panel info-panel">
+      <h2>使用提醒</h2>
+      <ul>
+        <li>AI 可以協助整理、潤飾與提供建議，但作者仍必須對內容、資料、引文與研究結論負完全責任。</li>
+        <li>不要把未驗證的 AI 輸出當成事實、資料、引文、程式結果或研究證據。</li>
+        <li>不同期刊、學校與研究室的規定不同；請把本工具輸出的文字視為草稿，而不是正式規範本身。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">AI Disclosure Toolkit · Original implementation · Local-first browser application</div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
